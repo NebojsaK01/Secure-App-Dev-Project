@@ -22,7 +22,7 @@
             session_name(),
             '',
             time() - 42000,   // set expiry in the past to remove cookie
-            $params["path"],
+            $params["path"], 
             $params["domain"],
             $params["secure"],
             $params["httponly"]
@@ -39,7 +39,6 @@
     header("Pragma: no-cache");
     header("Expires: 0");
 
-    // Redirect user to the logout confirmation page
     header("Location: ../logout.php");
     exit();
 ?>

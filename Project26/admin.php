@@ -1,14 +1,12 @@
 <?php
-      session_start();
+      include_once 'header.php';
+	include_once 'includes/dbh.inc.php';
 
       // only a logged in admin can access this page,, otherwise redirect to index.php.
       if ($_SESSION['u_admin'] != 1) {
       header("Location: index.php");
       exit();
       }
-
-      include_once 'header.php';
-	include_once 'includes/dbh.inc.php';
 
 		//Validation here to prevent normal user from accessing directly
       if (!isset($_SESSION['u_id']) || $_SESSION['u_admin'] == 0) {
